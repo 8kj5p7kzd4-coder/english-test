@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Teacher Nazrin</title>
+<style>
+body{font-family:Arial;background:#f4f5fa;margin:0;padding:20px;color:#20243a}
+.container{max-width:600px;margin:auto;background:white;padding:24px;border-radius:16px}
+h1{color:#6255a5;text-align:center}
+input{width:95%;padding:12px;margin:12px 0;border:1px solid #ccc;border-radius:8px}
+.question{padding:15px;margin:15px 0;background:#f5f4fb;border-radius:10px}
+label{display:block;padding:7px}
+button{background:#6255a5;color:white;border:0;padding:14px 25px;border-radius:8px;font-size:16px;width:100%}
+#result{margin-top:20px;font-size:20px;text-align:center;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>English Teacher Nazrin</h1>
+<h3>Simple Present Test</h3>
+<p>Enter your full name:</p>
+<input id="student" placeholder="Your name and surname">
+
+<form id="quiz">
+<div id="questions"></div>
+<button type="submit">Submit Test</button>
+</form>
+<div id="result"></div>
+</div>
+<script>
+const questions=[
+["She ___ to school every day.",["go","goes","going"],1],
+["I ___ coffee every morning.",["drink","drinks","drinking"],0],
+["They ___ football on Sundays.",["plays","play","playing"],1],
+["He ___ like milk.",["don't","doesn't","isn't"],1],
+["___ you speak English?",["Does","Do","Are"],1],
+["My mother ___ dinner every day.",["cook","cooks","cooking"],1],
+["We ___ live in London.",["doesn't","aren't","don't"],2],
+["Does she ___ TV every evening?",["watches","watch","watching"],1],
+["The sun ___ in the east.",["rise","rises","rising"],1],
+["Tom and Anna ___ to music.",["listens","listen","listening"],1]
+];
+const area=document.getElementById("questions");
+questions.forEach((q,i)=>{
+area.innerHTML+=`<div class="question"><b>${i+1}. ${q[0]}</b>`+
+q[1].map((a,j)=>`<label><input style="width:auto" type="radio" name="q${i}" value="${j}" required> ${a}</label>`).join("")+
+`</div>`;
+});
+document.getElementById("quiz").onsubmit=function(e){
+e.preventDefault();
+let score=0;
+questions.forEach((q,i)=>{
+if(Number(document.querySelector('input[name="q'+i+'"]:checked').value)===q[2])score++;
+});
+document.getElementById("result").innerHTML=
+"Student: "+document.getElementById("student").value+
+"<br>Your score: "+score+"/10";
+};
+</script>
+</body>
+</html>
